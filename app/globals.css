@@ -226,3 +226,16 @@ p { margin: 0; }
   }
   .mobile-bar a.main { background: var(--accent); color: #fff; }
 }
+
+/* 치료진 분야별 묶음 */
+#team .creds { margin: 36px 0 8px; }
+#team .creds li { background: var(--sage); }
+.team-group { margin-top: 48px; }
+.team-head { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.team-head svg { width: 64px; height: 64px; flex: none; }
+.team-head h3 { font-size: 26px; }
+.team-head p { font-size: 16px; color: var(--text); }
+@media (max-width: 720px) {
+  #team .creds { gap: 8px; }
+  #team .creds li { font-size: 15px; padding: 6px 14px; }
+}

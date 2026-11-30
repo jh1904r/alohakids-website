@@ -1,6 +1,6 @@
 import {
   LogoMark, HeroArt, ArtSpeech, ArtSensory, ArtPlay, ArtCognitive, IconDoctor, IconTeam, IconSubway,
-  IconAssessment, FieldBadge, DoctorAvatar, Honu, FlowerRow,
+  IconAssessment, FieldBadge, DoctorAvatar, Avatar, Honu, FlowerRow,
 } from './illustrations';
 import { SITE } from './site';
 
@@ -89,22 +89,83 @@ const DIRECTOR = {
   societies: '대한신경정신의학회 · 대한소아청소년정신의학회 · 대한수면정신의학회 · 한국학교정신건강의학회 · 대한수면의학회 정회원',
 };
 
-// 치료진 — 이름·성별·학력·경력이 확인되면 각 분야에 사람을 추가합니다.
-const TEAMS = [
+// 치료진 — 분야별로 묶었습니다. hair: long | bob | bun | ponytail | short(남성)
+const TEAM_GROUPS = [
   {
-    kind: 'speech', field: '언어발달 치료진', programs: '언어치료 · 언어 평가',
-    creds: ['언어재활사 1급'], edu: '언어치료 관련 학과 학사 또는 석사 이상',
-    members: '[치료사 이름 · 성별 · 학력 · 경력]',
+    kind: 'speech', field: '언어치료', members: [
+      {
+        name: '김지현', creds: ['언어재활사 1급'],
+        lines: ['언어치료학 석사', '前) 구미 프랜즈발달지원센터 언어치료사', '前) 구미시 장애인종합복지관'],
+        avatar: { bg: '#FDEEE3', hair: 'bob', hairColor: '#3B2A24', shirt: '#F6A98C' },
+      },
+      {
+        name: '김은영', creds: ['언어재활사 1급'],
+        lines: ['언어치료학과 졸업, 대학원 언어치료 전공', '前) 국공립 장애전담 금관어린이집', '前) 인제발달센터 · 샤인아동발달센터'],
+        avatar: { bg: '#FDEEE3', hair: 'bun', hairColor: '#4A3228', shirt: '#8FC5BB' },
+      },
+      {
+        name: '김예흰', creds: ['언어재활사 1급'],
+        lines: ['언어치료학 학사 · 석사', '前) 부산 해오름아동발달센터 · 김해 인제발달센터', '前) 연세아이들소아청소년과 부설 발달센터'],
+        avatar: { bg: '#FDEEE3', hair: 'ponytail', hairColor: '#2E2220', shirt: '#CBBFE3' },
+      },
+    ],
   },
   {
-    kind: 'sensory', field: '감각통합 · 인지발달 치료진', programs: '감각통합치료 · 인지치료 · 발달 평가',
-    creds: ['작업치료사', '감각발달재활사'], edu: '작업치료 관련 학과 학사 또는 석사 이상',
-    members: '[치료사 이름 · 성별 · 학력 · 경력]',
+    kind: 'sensory', field: '감각통합치료 · 인지치료', members: [
+      {
+        name: '최건희', creds: ['작업치료사'],
+        lines: ['작업치료학과 졸업', '前) 대한감각통합치료학회 교육위원', '前) 가톨릭대학교 성바오로병원', '前) 서울시립 영등포장애인복지관 (9년)'],
+        avatar: { bg: '#EAF2EC', hair: 'bun', hairColor: '#2E2220', shirt: '#F6C25B' },
+      },
+      {
+        name: '김인혜', creds: ['작업치료사', '감각발달재활사'],
+        lines: ['연세대학교 작업치료학과 졸업', '연세대학교 대학원 작업치료학 석사', '現) 국립재활원 운동재활과 연구원'],
+        avatar: { bg: '#EAF2EC', hair: 'long', hairColor: '#2E2220', shirt: '#8FC5BB' },
+      },
+    ],
   },
   {
-    kind: 'psych', field: '심리발달 치료진', programs: '놀이치료 · 심리 평가',
-    creds: ['정신건강임상심리사', '놀이심리상담사'], edu: '관련 학과 석사 이상',
-    members: '[치료사 이름 · 성별 · 학력 · 경력]',
+    kind: 'psych', field: '놀이치료', members: [
+      {
+        name: '방예슬', creds: ['청소년상담사', '놀이심리상담사'],
+        lines: ['숙명여자대학교 아동복지학과 · 교육심리학과 학사', '숙명여자대학교 놀이치료학과 석사', '前) 초록우산 어린이재단'],
+        avatar: { bg: '#F0ECF7', hair: 'ponytail', hairColor: '#5A3B2E', shirt: '#F6A98C' },
+      },
+      {
+        name: '성유경', creds: ['청소년상담사', '전문상담사'],
+        lines: ['미술치료학 학사', '임상심리학 석사, 박사 수료', '現) 서울알로하정신건강의학과의원'],
+        avatar: { bg: '#F0ECF7', hair: 'bob', hairColor: '#7A4E36', shirt: '#6BAF9B' },
+      },
+      {
+        name: '김명희', creds: ['유치원 정교사', '보육교사'],
+        lines: ['아동교육학과 졸업', '대학원 놀이치료 전공'],
+        avatar: { bg: '#F0ECF7', hair: 'long', hairColor: '#4A3228', shirt: '#F6C25B' },
+      },
+    ],
+  },
+  {
+    kind: 'assess', field: '심리검사', note: `${CLINIC}의 정신건강임상심리사가 맡습니다.`, members: [
+      {
+        name: '이혜원', creds: ['정신건강임상심리사', '임상심리전문가', '청소년상담사'],
+        lines: ['임상심리학 박사 수료', '가톨릭대 서울성모병원 정신건강의학과 수련', '前) 서울특별시 어린이병원'],
+        avatar: { bg: '#FFF1D6', hair: 'long', hairColor: '#4A3228', shirt: '#8FC5BB' },
+      },
+      {
+        name: '목정연', creds: ['정신건강임상심리사'],
+        lines: ['성균관대학교 임상심리학 석사', '가톨릭대 서울성모병원 정신건강의학과 수련', '前) 강남세브란스병원'],
+        avatar: { bg: '#FFF1D6', hair: 'ponytail', hairColor: '#2E2220', shirt: '#CBBFE3' },
+      },
+      {
+        name: '최미란', creds: ['정신건강임상심리사', '임상심리전문가', '청소년상담사'],
+        lines: ['서강대학교 대학원 상담 및 임상심리학 석사', '가톨릭대 부천성모병원 정신건강의학과 수련', '前) 가톨릭대 은평성모병원'],
+        avatar: { bg: '#FFF1D6', hair: 'long', hairColor: '#2E2220', shirt: '#F08F72', glasses: true },
+      },
+      {
+        name: '김하민', creds: ['정신건강임상심리사', '청소년상담사'],
+        lines: ['심리학 석사', '전북대학교병원 정신건강의학과 수련', '前) 전북대학교 병원형 Wee센터'],
+        avatar: { bg: '#FFF1D6', hair: 'short', hairColor: '#2E2220', shirt: '#6BAF9B' },
+      },
+    ],
   },
 ];
 
@@ -305,7 +366,7 @@ export default function Home() {
                 <IconAssessment />
                 <span className="pill pill-white">발달 · 언어 · 심리 평가</span>
                 <h2>정확한 평가가 좋은 치료의 시작이에요</h2>
-                <p>전문의 진료 후 아이에게 필요한 검사를 정하고, 분야별 치료진이 직접 실시합니다. 결과는 전문의와 치료진이 함께 살펴 보호자께 알기 쉽게 설명해 드려요.</p>
+                <p>전문의 진료 후 아이에게 필요한 검사를 정합니다. 언어 · 발달 평가는 분야별 치료진이, 심리 평가는 대학병원 정신건강의학과에서 수련한 정신건강임상심리사가 실시하고, 결과는 전문의와 함께 살펴 보호자께 알기 쉽게 설명해 드려요.</p>
               </div>
               <div className="grid grid-3">
                 {ASSESSMENTS.map((a) => (
@@ -342,27 +403,43 @@ export default function Home() {
               <li className="small">{DIRECTOR.societies}</li>
             </ul>
           </article>
-          <div className="grid grid-3" style={{ marginTop: 24 }}>
-            {TEAMS.map((t) => (
-              <article key={t.field} className="card member">
-                <div className="member-top">
-                  <FieldBadge kind={t.kind} />
-                  <div>
-                    <h3>{t.field}</h3>
-                    <p className="label">{t.programs}</p>
-                  </div>
+          <ul className="creds">
+            <li>언어재활사 1급 <small>보건복지부</small></li>
+            <li>작업치료사 <small>보건복지부</small></li>
+            <li>정신건강임상심리사 <small>보건복지부</small></li>
+            <li>청소년상담사 <small>여성가족부</small></li>
+            <li>임상심리전문가 <small>한국임상심리학회</small></li>
+          </ul>
+          {TEAM_GROUPS.map((g) => (
+            <div key={g.field} className="team-group">
+              <div className="team-head">
+                <FieldBadge kind={g.kind} />
+                <div>
+                  <h3>{g.field}</h3>
+                  {g.note && <p>{g.note}</p>}
                 </div>
-                <ul className="member-creds">
-                  {t.creds.map((c) => <li key={c}>{c}</li>)}
-                </ul>
-                <ul className="member-lines">
-                  <li>{t.edu}</li>
-                  <li className="placeholder-line">{t.members}</li>
-                </ul>
-              </article>
-            ))}
-          </div>
-          <p className="note">치료진 한 분 한 분의 소개는 <a href={BLOG} target="_blank" rel="noopener noreferrer">알로하 아동발달센터 블로그</a>에서도 보실 수 있어요.</p>
+              </div>
+              <div className="grid grid-team">
+                {g.members.map((m) => (
+                  <article key={m.name} className="card member">
+                    <div className="member-top">
+                      <Avatar {...m.avatar} />
+                      <div>
+                        <h3>{m.name} 선생님</h3>
+                        <ul className="member-creds">
+                          {m.creds.map((c) => <li key={c}>{c}</li>)}
+                        </ul>
+                      </div>
+                    </div>
+                    <ul className="member-lines">
+                      {m.lines.map((l) => <li key={l}>{l}</li>)}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p className="note">치료진 소식은 <a href={BLOG} target="_blank" rel="noopener noreferrer">알로하 아동발달센터 블로그</a>에서도 보실 수 있어요.</p>
         </section>
 
         <section id="guide" className="band">

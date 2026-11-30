@@ -322,7 +322,7 @@ export function IconAssessment() {
 
 // 치료진 분야 그림 (이름·성별이 확인되기 전까지 사람 대신 사용)
 export function FieldBadge({ kind = 'speech' }) {
-  const bg = { speech: '#FDEEE3', sensory: '#EAF2EC', psych: '#F0ECF7' }[kind];
+  const bg = { speech: '#FDEEE3', sensory: '#EAF2EC', psych: '#F0ECF7', assess: '#FFF1D6' }[kind];
   return (
     <svg viewBox="0 0 140 140" aria-hidden="true">
       <circle cx="70" cy="70" r="70" fill={bg} />
@@ -342,12 +342,61 @@ export function FieldBadge({ kind = 'speech' }) {
           <path d="M40 104h60" stroke="#B58A6B" strokeWidth="6" strokeLinecap="round" />
         </>
       )}
+      {kind === 'assess' && (
+        <>
+          <rect x="44" y="32" width="52" height="70" rx="10" fill="#FFFFFF" />
+          <path d="M54 52h32M54 66h32M54 80h18" stroke="#8FC5BB" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="92" cy="94" r="16" fill="#F6A98C" />
+          <path d="M85 94l5 5 9-10" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </>
+      )}
       {kind === 'psych' && (
         <>
           <path d="M70 102c-20-14-34-26-34-42 0-12 9-20 19-20 7 0 12 4 15 9 3-5 8-9 15-9 10 0 19 8 19 20 0 16-14 28-34 42z" fill="#CBBFE3" />
           <Plumeria x={70} y={66} scale={0.9} color="#FFFFFF" />
         </>
       )}
+    </svg>
+  );
+}
+
+// 치료사 캐릭터: hair = long | bob | bun | ponytail | short(남성)
+export function Avatar({ bg = '#FDEEE3', hair = 'long', hairColor = '#3B2A24', shirt = '#8FC5BB', glasses = false }) {
+  const skin = '#F7D7C0';
+  const back = {
+    long: 'M41 64c0-24 13-38 29-38s29 14 29 38v44c0 6-4 10-10 10H51c-6 0-10-4-10-10z',
+    bob: 'M42 62c0-22 12-36 28-36s28 14 28 36v22c0 5-3 8-8 8H50c-5 0-8-3-8-8z',
+    ponytail: 'M92 58c12 4 16 22 10 40-2 6-8 6-9 0-2-10-2-26-1-40z',
+  }[hair];
+  const front = {
+    long: 'M44 62c1-20 12-32 26-32s25 12 26 32c-6-10-14-15-24-15-10 0-20 5-28 15z',
+    bob: 'M44 62c1-20 12-32 26-32s25 12 26 32c-10-4-17-12-20-20-6 10-18 18-32 20z',
+    bun: 'M45 62c1-19 11-30 25-30s24 11 25 30c-5-11-14-16-25-16s-20 5-25 16z',
+    ponytail: 'M45 62c1-19 11-30 25-30s24 11 25 30c-7-9-15-14-25-14-9 0-18 4-25 14z',
+    short: 'M46 58c0-17 10-28 24-28 15 0 24 11 24 28-3-7-8-11-14-12-6 4-15 6-24 5-4 1-8 4-10 7z',
+  }[hair];
+  return (
+    <svg viewBox="0 0 140 140" aria-hidden="true">
+      <circle cx="70" cy="70" r="70" fill={bg} />
+      {back && <path d={back} fill={hairColor} />}
+      {hair === 'bun' && <circle cx="70" cy="27" r="12" fill={hairColor} />}
+      <path d="M22 140c3-26 22-40 48-40s45 14 48 40z" fill={shirt} />
+      <rect x="62" y="84" width="16" height="18" rx="6" fill={skin} />
+      <ellipse cx="70" cy="64" rx="24" ry="27" fill={skin} />
+      <path d={front} fill={hairColor} />
+      <ellipse cx="61" cy="67" rx="2.6" ry="3.2" fill="#3A2E2A" />
+      <ellipse cx="79" cy="67" rx="2.6" ry="3.2" fill="#3A2E2A" />
+      <circle cx="55" cy="76" r="4" fill="#F6A98C" opacity="0.55" />
+      <circle cx="85" cy="76" r="4" fill="#F6A98C" opacity="0.55" />
+      <path d="M64 79c3 3 9 3 12 0" stroke="#B5614A" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+      {glasses && (
+        <g stroke="#5A4A44" strokeWidth="1.8" fill="none">
+          <circle cx="61" cy="67" r="7" />
+          <circle cx="79" cy="67" r="7" />
+          <path d="M68 67h4" />
+        </g>
+      )}
+      <path d="M58 102l12 10 12-10" stroke="#FFFFFF" strokeWidth="3" strokeLinejoin="round" fill="none" opacity="0.7" />
     </svg>
   );
 }
