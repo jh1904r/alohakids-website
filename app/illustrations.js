@@ -437,3 +437,86 @@ export function FlowerRow() {
     </svg>
   );
 }
+
+// 지원 · 협력 아이콘
+export function RoleIcon({ kind }) {
+  return (
+    <svg viewBox="0 0 120 120" aria-hidden="true" width="80" height="80">
+      {kind === 'checkup' && (
+        <>
+          <circle cx="60" cy="60" r="60" fill="#FDEEE3" />
+          <circle cx="60" cy="50" r="20" fill="#F7D7C0" />
+          <path d="M40 46c2-14 12-20 20-20s18 6 20 20c-6-6-12-8-20-8s-14 2-20 8z" fill="#5A3B2E" />
+          <circle cx="53" cy="52" r="2.4" fill="#3A2E2A" />
+          <circle cx="67" cy="52" r="2.4" fill="#3A2E2A" />
+          <path d="M55 59c3 3 7 3 10 0" stroke="#B5614A" strokeWidth="2" strokeLinecap="round" fill="none" />
+          <path d="M34 98c2-16 12-24 26-24s24 8 26 24z" fill="#F6A98C" />
+          <circle cx="90" cy="36" r="13" fill="#8FC5BB" />
+          <path d="M84 36l4 4 8-8" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        </>
+      )}
+      {kind === 'school' && (
+        <>
+          <circle cx="60" cy="60" r="60" fill="#EAF2EC" />
+          <path d="M28 54l32-22 32 22z" fill="#F08F72" />
+          <rect x="34" y="54" width="52" height="38" rx="4" fill="#FFFFFF" />
+          <rect x="54" y="70" width="12" height="22" rx="3" fill="#8FC5BB" />
+          <rect x="40" y="62" width="10" height="10" rx="2" fill="#A9D5CD" />
+          <rect x="70" y="62" width="10" height="10" rx="2" fill="#A9D5CD" />
+          <circle cx="60" cy="46" r="5" fill="#F6C25B" />
+        </>
+      )}
+      {kind === 'sprout' && (
+        <>
+          <circle cx="60" cy="60" r="60" fill="#F0ECF7" />
+          <path d="M60 94V58" stroke="#2F6F62" strokeWidth="5" strokeLinecap="round" />
+          <path d="M60 70c-20 2-30-10-32-26 18-2 30 8 32 26z" fill="#6BAF9B" />
+          <path d="M60 58c18 0 28-12 28-28-18 0-28 10-28 28z" fill="#2F6F62" />
+          <path d="M36 94h48" stroke="#B58A6B" strokeWidth="6" strokeLinecap="round" />
+        </>
+      )}
+      {kind === 'card' && (
+        <>
+          <circle cx="60" cy="60" r="60" fill="#FFF1D6" />
+          <rect x="26" y="38" width="68" height="46" rx="10" fill="#F6C25B" />
+          <rect x="26" y="48" width="68" height="9" fill="#E3A93E" />
+          <path d="M60 78c-8-6-13-10-13-15 0-4 3-6 6-6 3 0 5 2 7 4 2-2 4-4 7-4 3 0 6 2 6 6 0 5-5 9-13 15z" fill="#FFFFFF" />
+        </>
+      )}
+      {kind === 'book' && (
+        <>
+          <circle cx="60" cy="60" r="60" fill="#EAF2EC" />
+          <path d="M60 90c-12-8-26-9-36-5V40c10-4 24-3 36 5z" fill="#FFFFFF" />
+          <path d="M60 90c12-8 26-9 36-5V40c-10-4-24-3-36 5z" fill="#FFF9F4" />
+          <path d="M60 45v45" stroke="#8FC5BB" strokeWidth="3" />
+          <path d="M60 36c-4-6-12-3-11 3 1 4 7 7 11 10 4-3 10-6 11-10 1-6-7-9-11-3z" fill="#F08F72" />
+        </>
+      )}
+      {kind === 'lunch' && (
+        <>
+          <circle cx="60" cy="60" r="60" fill="#FFF1D6" />
+          <rect x="28" y="46" width="64" height="44" rx="10" fill="#F6C25B" />
+          <rect x="34" y="52" width="24" height="32" rx="6" fill="#FFFFFF" />
+          <rect x="62" y="52" width="24" height="14" rx="5" fill="#F6A98C" />
+          <rect x="62" y="70" width="24" height="14" rx="5" fill="#8FC5BB" />
+          <path d="M44 46c0-10 32-10 32 0" stroke="#E3A93E" strokeWidth="5" fill="none" strokeLinecap="round" />
+        </>
+      )}
+      {kind === 'umbrella' && (
+        <>
+          <circle cx="60" cy="60" r="60" fill="#EAF2EC" />
+          <path d="M24 62a36 36 0 0 1 72 0c-6-5-12-5-18 0-6-5-12-5-18 0-6-5-12-5-18 0-6-5-12-5-18 0z" fill="#6BAF9B" />
+          <path d="M60 62v24a7 7 0 0 1-14 0" stroke="#2F4A44" strokeWidth="4" strokeLinecap="round" fill="none" />
+          <path d="M60 26v-4" stroke="#2F4A44" strokeWidth="4" strokeLinecap="round" />
+        </>
+      )}
+      {kind === 'heart' && (
+        <>
+          <circle cx="60" cy="60" r="60" fill="#FDEEE3" />
+          <path d="M60 92c-22-15-34-27-34-42 0-11 8-19 18-19 7 0 12 4 16 9 4-5 9-9 16-9 10 0 18 8 18 19 0 15-12 27-34 42z" fill="#F08F72" />
+          <path d="M44 52c2-6 6-9 10-9" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" fill="none" opacity="0.7" />
+        </>
+      )}
+    </svg>
+  );
+}

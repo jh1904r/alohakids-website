@@ -1,6 +1,6 @@
 import {
   LogoMark, HeroArt, ArtSpeech, ArtSensory, ArtPlay, ArtCognitive, IconDoctor, IconTeam, IconSubway,
-  IconAssessment, FieldBadge, DoctorAvatar, Avatar, Honu, FlowerRow,
+  IconAssessment, FieldBadge, DoctorAvatar, Avatar, RoleIcon, Honu, FlowerRow,
 } from './illustrations';
 import { SITE } from './site';
 
@@ -45,6 +45,32 @@ const PROGRAMS = [
     desc: '생각하고 배우는 힘을 키우는 치료예요. 발달이 고르지 않거나 불안이 큰 아이가 몸과 마음이 안정된 상태에서 배우고, 문제를 풀고, 집중하는 힘을 기르도록 돕습니다.',
     points: ['학습 · 문제 해결 능력', '주의 집중력', '안정된 상태에서 자연스러운 적응'],
   },
+];
+
+const ROLES = [
+  {
+    kind: 'checkup', title: '영유아 발달정밀검사 의료기관',
+    desc: `영유아 건강검진 발달평가에서 '심화평가 권고'를 받은 아이는 발달정밀검사를 받게 돼요. ${CLINIC}은 덕양구의 영유아 발달정밀검사 의료기관 중 한 곳이에요.`,
+  },
+  {
+    kind: 'school', title: '특수교육대상자 진단 · 평가 검사 위탁기관',
+    desc: '교육지원청이 맡기는 특수교육대상자 진단 · 평가 검사를 진행하는 위탁기관입니다.',
+  },
+  {
+    kind: 'sprout', title: '경계선 지능 학생 지원 사업 참여기관',
+    desc: '경계선 지능으로 학습과 학교생활에 어려움을 겪는 학생을 돕는 지원 사업에 함께하고 있어요.',
+  },
+  {
+    kind: 'card', title: '꿈이든 카드 방과 후 지원기관',
+    desc: '꿈이든 카드를 사용할 수 있는 방과 후 지원기관이에요.',
+  },
+];
+
+const GIVING = [
+  { kind: 'book', name: '세계교육문화원', desc: '세계교육문화원을 후원합니다.' },
+  { kind: 'lunch', name: '대한적십자사', desc: '결식아동에게 도시락을 선물하는 황금도시락 캠페인에 참여하고 있어요.' },
+  { kind: 'umbrella', name: '초록우산 어린이재단', desc: '취약계층 아동의 심리치료비를 지원하는 캠페인에 참여하고 있어요.' },
+  { kind: 'heart', name: '세이브더칠드런', desc: '세이브더칠드런을 후원합니다.' },
 ];
 
 const WORRIES = [
@@ -178,6 +204,10 @@ const STEPS = [
 
 const FAQS = [
   {
+    q: "영유아 건강검진에서 '심화평가 권고'를 받았어요.",
+    a: `영유아 건강검진 발달평가에서 '심화평가 권고'가 나오면 영유아 발달정밀검사 의료기관에서 정밀검사를 받게 됩니다. ${CLINIC}은 덕양구의 영유아 발달정밀검사 의료기관 중 한 곳이에요. 전화나 톡톡으로 문의해 주시면 예약을 도와드릴게요.`,
+  },
+  {
     q: '처음 방문할 때는 어디로 가면 되나요?',
     a: `첫 방문은 같은 층 409호 ${CLINIC}으로 와 주세요. 정신건강의학과 전문의가 아이를 먼저 만나 필요한 평가와 치료 계획을 세운 뒤, 404 · 405호 발달센터에서 평가와 치료를 이어 갑니다.`,
   },
@@ -233,7 +263,7 @@ const JSON_LD = [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:50', closes: '19:00' },
       { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:50', closes: '16:00' },
     ],
-    knowsAbout: ['언어치료', '감각통합치료', '놀이치료', '인지치료', '아동 발달평가', '언어평가', '아동 심리평가'],
+    knowsAbout: ['영유아 발달정밀검사', '특수교육대상자 진단 · 평가', '언어치료', '감각통합치료', '놀이치료', '인지치료', '아동 발달평가', '언어평가', '아동 심리평가'],
     sameAs: [NAVER_PLACE, BLOG],
     parentOrganization: { '@type': 'MedicalClinic', name: CLINIC, telephone: '+82-31-523-3275' },
   },
@@ -383,7 +413,24 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="team" className="container section">
+        <section id="together" className="container section">
+          <div className="section-head">
+            <span className="pill">지역과 함께하는 센터</span>
+            <h2>아이를 키우는 동네와 함께 걸어요</h2>
+            <p>교육지원청과 지역 사업에 참여하고, 인근 시립어린이집 · 초등학교 여러 곳과 업무협약(MOU)을 맺어 아이들의 성장을 함께 돕고 있습니다.</p>
+          </div>
+          <div className="grid grid-roles">
+            {ROLES.map((r) => (
+              <article key={r.title} className="card role">
+                <RoleIcon kind={r.kind} />
+                <h3>{r.title}</h3>
+                <p>{r.desc}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="team" className="container section" style={{ paddingTop: 24 }}>
           <div className="section-head">
             <span className="pill">치료진</span>
             <h2>한 아이를 여러 전문가가 함께 봅니다</h2>
@@ -524,6 +571,27 @@ export default function Home() {
                 <a href={KAKAO_MAP} className="step-btn" target="_blank" rel="noopener noreferrer">카카오맵</a>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section id="giving" className="container section">
+          <div className="giving">
+            <div className="giving-text">
+              <span className="pill">나눔</span>
+              <h2>더 많은 아이들이 웃을 수 있도록</h2>
+              <p>알로하는 하와이 말로 사랑과 안녕을 뜻해요. 그 마음을 센터 밖의 아이들에게도 전하고 싶어, 아이들을 위한 여러 단체를 꾸준히 후원하고 있습니다.</p>
+            </div>
+            <ul className="giving-list">
+              {GIVING.map((g) => (
+                <li key={g.name}>
+                  <RoleIcon kind={g.kind} />
+                  <div>
+                    <strong>{g.name}</strong>
+                    <span>{g.desc}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
