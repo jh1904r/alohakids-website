@@ -7,7 +7,7 @@ import { SITE } from './site';
 // ───── 자주 바뀌는 정보는 여기서 고치면 됩니다 ─────
 const PHONE = '031-8042-3275';
 const PHONE_TEL = 'tel:03180423275';
-const EMAIL = 'seoulaloha@naver.com';
+const EMAIL = 'info@alohakidscenter.com';
 const ADDRESS = '경기도 고양시 덕양구 권율대로 685, 4층 404 · 405호 (원흥동, SIB 타워)';
 const CLINIC = '서울알로하정신건강의학과의원';
 const CLINIC_ROOM = '같은 층 409호';
@@ -228,8 +228,8 @@ const FAQS = [
     a: '평일은 오전 9시 50분부터 오후 7시까지, 토요일은 오전 9시 50분부터 오후 4시까지입니다. 일요일과 공휴일은 쉽니다. 모든 진료와 치료는 예약제예요.',
   },
   {
-    q: '원흥역에서 가깝나요? 삼송, 화정, 원당, 지축에서도 다니기 편한가요?',
-    a: '센터는 3호선 원흥역 6번 출구 바로 앞 SIB 타워 4층에 있습니다. 3호선으로 원당역 · 삼송역에서 한 정거장, 화정역 · 지축역에서 두 정거장이라 고양시 원흥 · 삼송 · 지축 · 화정 · 원당과 행신 · 향동, 서울 은평구에서도 오시기 편합니다.',
+    q: '삼송, 화정, 일산, 은평구에서도 다니기 편한가요?',
+    a: '센터는 3호선 원흥역 6번 출구 바로 앞 SIB 타워 4층에 있습니다. 3호선으로 삼송역 · 원당역에서 한 정거장, 지축역 · 화정역에서 두 정거장이고, 서울 은평구 구파발역에서는 세 정거장이에요. 일산의 백석 · 마두 · 주엽역에서도 3호선 한 번이면 오실 수 있어 고양시 덕양구와 일산, 서울 은평구 어디서든 다니기 편합니다.',
   },
   {
     q: '예약은 어떻게 하나요?',
@@ -258,7 +258,7 @@ const JSON_LD = [
       addressRegion: '경기도',
       addressCountry: 'KR',
     },
-    areaServed: ['고양시 원흥동', '삼송동', '지축동', '화정동', '원당', '행신동', '향동동', '고양시 덕양구', '서울 은평구'].map((name) => ({ '@type': 'Place', name })),
+    areaServed: ['고양시 원흥동', '삼송동', '지축동', '화정동', '원당', '행신동', '향동동', '고양시 덕양구', '고양시 일산동구', '고양시 일산서구', '서울 은평구'].map((name) => ({ '@type': 'Place', name })),
     openingHoursSpecification: [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:50', closes: '19:00' },
       { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:50', closes: '16:00' },
@@ -343,7 +343,7 @@ export default function Home() {
               <IconSubway />
               <div>
                 <h3>원흥역 6번 출구 바로 앞</h3>
-                <p>3호선 원흥역에서 바로 연결돼요. 삼송 · 화정 · 원당 · 지축에서도 오시기 편합니다.</p>
+                <p>3호선 원흥역과 바로 이어져요. 삼송 · 지축 · 화정 · 원당은 물론 일산과 서울 은평구에서도 3호선 한 번이면 와요.</p>
               </div>
             </div>
           </div>
@@ -544,6 +544,7 @@ export default function Home() {
           <div className="section-head">
             <span className="pill">오시는 길</span>
             <h2>원흥역 6번 출구 바로 앞이에요</h2>
+            <p>고양시 덕양구 원흥동, 3호선 원흥역과 바로 이어진 SIB 타워 4층에 있어요. 원흥 · 삼송 · 지축 · 향동처럼 가까운 동네는 물론 화정 · 행신 · 원당, 일산, 서울 은평구에서도 편하게 오실 수 있습니다.</p>
           </div>
           <div className="location">
             <div className="location-map">
@@ -564,7 +565,7 @@ export default function Home() {
               <div>
                 <h3>지하철</h3>
                 <p>3호선 <strong>원흥역 6번 출구</strong> 바로 앞</p>
-                <p className="small">원당역 · 삼송역에서 한 정거장, 화정역 · 지축역에서 두 정거장이에요.</p>
+                <p className="small">삼송역 · 원당역에서 한 정거장, 지축역 · 화정역에서 두 정거장, 은평구 구파발역에서 세 정거장이에요. 일산(백석 · 마두 · 주엽)에서도 3호선 한 번이면 됩니다.</p>
               </div>
               <div className="map-links">
                 <a href={NAVER_PLACE} className="step-btn step-btn-main" target="_blank" rel="noopener noreferrer">네이버 지도로 길찾기</a>
