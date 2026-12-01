@@ -20,8 +20,8 @@ export const metadata = {
     images: [{ url: '/og.png', width: 1200, height: 630, alt: '알로하 아동발달센터' }],
   },
   robots: { index: true, follow: true },
-  // 네이버 서치어드바이저 · 구글 서치콘솔 소유확인 코드는 등록 후 여기에 넣습니다.
-  // verification: { other: { 'naver-site-verification': '' } },
+  // 네이버 서치어드바이저 소유확인 코드
+  verification: { other: { 'naver-site-verification': 'b871a7bb8656477ea814b960cb8eeb37b17f5e3a' } },
 };
 
 export const viewport = { themeColor: '#FFF9F4' };
