@@ -433,7 +433,7 @@ export default function Home() {
         <section id="team" className="container section" style={{ paddingTop: 24 }}>
           <div className="section-head">
             <span className="pill">치료진</span>
-            <h2>한 아이를 여러 전문가가 함께 봅니다</h2>
+            <h2>분야별 전문가가 체계적으로 평가하고 치료해요</h2>
             <p>치료진 대부분이 관련 학과 석사 이상의 학력과 여러 해의 임상 경력을 갖추고 있습니다.</p>
           </div>
           <article className="card director">
