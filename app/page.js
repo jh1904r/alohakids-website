@@ -73,6 +73,17 @@ const GIVING = [
   { kind: 'heart', name: '세이브더칠드런', desc: '세이브더칠드런을 후원합니다.' },
 ];
 
+// 센터 사진 — public/photos 폴더. size: big(2칸×2줄) | wide(2칸) | 빈칸(1칸)
+const PHOTOS = [
+  { src: '/photos/waiting.webp', name: '대기실', desc: '알로하 무지개가 반겨 주는 대기실이에요. 아이와 보호자가 편히 쉬며 기다릴 수 있어요.', size: 'big', pos: '72% center' },
+  { src: '/photos/sensory.webp', name: '감각통합치료실', desc: '그네와 트램펄린, 터널이 있는 넓은 치료실에서 마음껏 몸을 움직여요.', size: 'wide', pos: 'center 78%' },
+  { src: '/photos/play.webp', name: '놀이치료실', desc: '햇살 드는 큰 창 앞에서 인형의 집과 소꿉놀이로 마음을 표현해요.' },
+  { src: '/photos/speech.webp', name: '언어치료실', desc: '아이 눈높이에 맞춘 책상과 교구로 즐겁게 말을 배워요.' },
+  { src: '/photos/cognitive.webp', name: '인지치료실', desc: '교구를 가려 정돈해 두어 아이가 과제에 집중하기 좋아요.' },
+  { src: '/photos/library.webp', name: '그림책 공간', desc: '그림책과 인형이 가득한 책장 앞에서 쉬어 가요.' },
+  { src: '/photos/hallway.webp', name: '치료실 복도', desc: '치료실이 나란히 이어진 밝고 아늑한 복도예요.', size: 'wide', pos: 'center 40%' },
+];
+
 const WORRIES = [
   '또래보다 말이 늦거나, 말을 잘 알아듣지 못하는 것 같아요',
   '발음이 부정확하거나 말을 더듬어요',
@@ -387,7 +398,27 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="worries" className="container section">
+        <section id="space" className="container section">
+          <div className="section-head">
+            <span className="pill">센터 둘러보기</span>
+            <h2>아이가 먼저 가고 싶어 하는 곳이면 좋겠어요</h2>
+            <p>원흥역 앞 SIB 타워 4층, 햇살이 드는 밝은 공간에서 아이마다 꼭 맞는 치료실이 기다리고 있어요.</p>
+          </div>
+          <div className="gallery">
+            {PHOTOS.map((p) => (
+              <figure key={p.src} className={`gallery-item ${p.size || ''}`}>
+                <img src={p.src} alt={`알로하 아동발달센터 ${p.name} 사진`} loading="lazy" width="1600" height="1200" style={p.pos ? { objectPosition: p.pos } : undefined} />
+                <figcaption>
+                  <strong>{p.name}</strong>
+                  <span>{p.desc}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="note gallery-hint">옆으로 넘겨서 더 보세요 →</p>
+        </section>
+
+        <section id="worries" className="container section" style={{ paddingTop: 24 }}>
           <div className="split">
             <div className="split-text">
               <span className="pill">이런 고민이 있다면</span>
