@@ -3,6 +3,7 @@ import {
   IconAssessment, FieldBadge, DoctorAvatar, Avatar, RoleIcon, Honu, FlowerRow,
 } from './illustrations';
 import { SITE } from './site';
+import NaverMap from './NaverMap';
 
 // ───── 자주 바뀌는 정보는 여기서 고치면 됩니다 ─────
 const PHONE = '031-8042-3275';
@@ -15,8 +16,6 @@ const NAVER_PLACE = 'https://m.place.naver.com/place/1660571005/home';
 const NAVER_TALK = 'https://talk.naver.com/profile/w4dvk3';
 const KAKAO = 'https://pf.kakao.com/_ImSWxj';
 const BLOG = 'https://blog.naver.com/alohakidsclinic';
-const MAP_QUERY = '경기도 고양시 덕양구 권율대로 685 SIB타워';
-const MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&hl=ko&z=17&output=embed`;
 const KAKAO_MAP = `https://map.kakao.com/link/search/${encodeURIComponent('고양시 덕양구 권율대로 685')}`;
 const HOURS = [
   ['월 ~ 금', '09:50 ~ 19:00'],
@@ -596,13 +595,7 @@ export default function Home() {
           </div>
           <div className="location">
             <div className="location-map">
-              <iframe
-                title="알로하 아동발달센터 위치 지도"
-                src={MAP_EMBED}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+              <NaverMap placeUrl={NAVER_PLACE} />
             </div>
             <div className="location-info">
               <div>
